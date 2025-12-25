@@ -1,0 +1,199 @@
+<html><head>
+
+
+</head>
+
+
+<body>
+
+
+<form action="#">
+
+	<div class="cart">
+<table>
+<tbody><tr>
+<th> Product</th>
+<th> category</th>
+<th>price</th>
+<th>qty</th>
+</tr>
+
+<tr class="class-row">
+	
+<td>101</td>
+<td class="category">level 1</td>
+<td class="price">23000</td>
+<td><input class="product-quantity" type="number"></td>
+<td><input class="checked-products" type="checkbox" name="checked-products" ></td>
+<!-- <td> <button class="addProducts" value="addProduct">Add Product</button></td> -->
+</tr>
+
+<tr class="class-row">
+	
+<td>101</td>
+<td class="category"> level 1</td>
+<td class="price">23000</td>
+<td><input class="product-quantity" type="number"></td>
+<td><input class="checked-products" type="checkbox" name="checked-products" ></td>
+<!-- <td> <button class="addProducts" value="addProduct">Add Product</button></td> -->
+</tr>
+<tr class="class-row">
+	
+<td>101</td>
+<td class="category">level 1</td>
+<td class="price">23000</td>
+<td><input class="product-quantity" type="number"></td>
+<td><input class="checked-products" type="checkbox" name="checked-products" ></td>
+
+</tr>
+</tbody></table>
+<button class="addProducts" value="addProduct" onclick="checkedItems()">Add Product</button>
+<br>
+Shipping Cost
+<div id="ship">0</div>
+Total Cost
+<div id="display">230000</div>
+</div>
+</form>
+
+<script async="">
+
+	// console.log(s);var s='hi';
+	
+	/* var items = document.getElementsByName("checked-products");
+        var selectedItems = "";
+        for (var i = 0; i < items.length; i++) {
+            if (items[i].type == "checkbox" && items[i].checked == true){ 
+            	//selectedItems += items[i].value + "\n"; alert(selecteditems); */
+            	var v = document.getElementsByClassName("addProducts");
+        	console.log(v);
+            for(var i=0;i<v.length;i++)
+            {   
+            	var btn = v[i];
+                
+            	btn.addEventListener('click', UpdateCartTotal);
+            	//btn.addEventListener('click', checkedItems);
+            	//alert("addEventListener('click', checkedItems)");
+            }
+            
+             
+            var quantity = document.getElementsByClassName('product-quantity')
+            console.log(quantity);
+            for(var i =0;i<quantity.length;i++)
+            {
+            	var input = quantity[i];
+            	console.log(input.value);
+            	input.addEventListener('change', quantitychanged);
+            	//alert("addEventListener(('change', quantitychanged)");
+            }
+            		 
+            
+
+        function quantitychanged(event){
+        	
+        	var input = event.target
+        	
+         	if(isNaN(input.value)|| input.value<=0)
+         {
+         	input.value=1
+         }
+         	
+           UpdateCartTotal()
+          //checkedItems()
+           
+        			
+        }
+
+function checkedItems(){
+	var items = document.getElementsByName("checked-products");
+   // var selectedItems = "";
+    for (var i = 0; i < items.length; i++) 
+    {
+        if (items[i].type == "checkbox" && items[i].checked == true)
+        { 
+        	//selectedItems += items[i].value + "\n"; alert(selectedItems);
+        	//UpdateCartTotal();
+        	
+            
+        }
+    }
+    alert("no items selected");
+ }
+
+        
+    
+	
+	
+
+function UpdateCartTotal()
+{  
+	alert("update cart total begin");
+	var quantity = document.getElementsByClassName('product-quantity')
+	 console.log(quantity)
+	var item = document.getElementsByClassName("cart")[0]
+	var cartrows = item.getElementsByClassName("class-row")
+    var shipping_cost=0;
+	var total =0;
+	var total_cost=0;
+	
+	for(var i=0; i<cartrows.length;i++)
+	{
+      var cr = cartrows[i]
+     
+      var priceelement = cr.getElementsByClassName("price")[0]
+      // console.log(priceelement)
+ var qu = cr.getElementsByClassName("product-quantity")[0]
+
+ 
+ var category = cr.getElementsByClassName("category")[0]
+
+      console.log(priceelement,qu,category)
+     
+      console.log(qu)
+
+      var p = priceelement.innerText
+    var q = qu.value;
+var c = category.innerText
+      console.log(p,q, c)
+      
+   total = total +(p * q)
+   alert("in uct-total= "+total);
+if(total >=100000)
+{
+	shipping_cost = 0;
+}
+
+else if(c.localeCompare("level 1")==0)
+
+   shipping_cost = 0.05 * p;
+
+
+else if(c.localeCompare("level 2")==0)
+
+	shipping_cost = 0.03 *p
+
+else 
+
+	shipping_cost = 0.02 *p
+
+
+
+
+total_cost =  total + shipping_cost
+	
+ 
+}
+	
+
+document.getElementById("ship").innerHTML = shipping_cost
+	document.getElementById("display").innerHTML= total_cost;
+
+alert("displaying");
+       
+	
+
+
+}
+
+</script>
+</body></html>
